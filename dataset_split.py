@@ -48,15 +48,8 @@ def main():
 
             label_path = LABEL_DIR / f"{image_path.stem}.txt"
 
-            shutil.copy2(
-                image_path,
-                output_image_dir / image_path.name
-            )
-
-            shutil.copy2(
-                label_path,
-                output_label_dir / label_path.name
-            )
+            shutil.copy2(image_path, output_image_dir / image_path.name)
+            shutil.copy2(label_path, output_label_dir / label_path.name)
 
         print(f"{split_name}: {len(split_images)} images")
 

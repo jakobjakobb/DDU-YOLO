@@ -25,25 +25,20 @@ def _test_webcam(m, cam):
 
     print("Tryk q i webcam-vinduet for at stoppe.")
 
-    # Løkken læser ét billede (frame) ad gangen fra kameraet
     while True:
         success, frame = cap.read()
         if not success:
             print("Fik ikke noget billede fra kameraet.")
             break
 
-        # Tracking: persist=True husker objekterne fra forrige billede, så de beholder deres ID
         results = m.track(frame, persist=True, verbose=False)
 
-        # Tegn kasser, navne og ID'er på billedet og vis det
         annotated_frame = results[0].plot()
         cv2.imshow("YOLO webcam", annotated_frame)
 
-        # Stop, når der trykkes på q
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
 
-    # Luk kameraet og vinduet igen
     cap.release()
     cv2.destroyAllWindows()
 

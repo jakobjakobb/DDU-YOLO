@@ -55,6 +55,7 @@ def main():
     
     print("\n--- SPILLET ER LIVE ---")
     print("Klik på OpenCV-vinduet og tryk på 1, 2 eller 3 for at lave computertræk.")
+    print("1: Nem sværhedsgrad, 2: Mellem sværhedsgrad, 3: Svær sværhedsgrad.")
     print("Tryk på 'q' for at afslutte.\n")
 
     while True:
